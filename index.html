@@ -805,7 +805,9 @@ window.addEventListener('click',e=>{if(!EM)return;const el=e.target;if(!el.close
   if(t===o){delete R.ed[k][o];delete el.dataset.rvo}else{R.ed[k][o]=t;el.dataset.rvo=o}save()};
  el.addEventListener('blur',end);el.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();el.blur()}}},true);
 document.getElementById('rvhide').onclick=e=>{const h=document.body.classList.toggle('rv-hide');e.target.textContent=h?'Show review tools':'Hide review tools'};
-document.getElementById('rvclear').onclick=()=>{if(confirm('Clear all your notes, choices and corrections on this page?')){localStorage.removeItem(KEY);location.reload()}};
+const cb=document.getElementById('rvclear');let armed=0;// two clicks, no pop-up (the Claude viewer blocks confirm)
+cb.onclick=()=>{if(!armed){armed=1;cb.textContent='Click again to clear';setTimeout(()=>{armed=0;cb.textContent='Clear everything'},4000);return}
+ try{localStorage.removeItem(KEY)}catch(e){}R={sec:{},ed:{}};location.reload()};
 // the notes, in the same shape as the KindoBoost page: APPLY TO ALL, then PER SECTION
 function text(){const NL=String.fromCharCode(10),gen=[],per=[];
  Object.keys(NAME).forEach(k=>{const s=R.sec[k]||{},r=[];
